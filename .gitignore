@@ -1,0 +1,15 @@
+.DS_Store
+_minted
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.lof
+*.lot
+*.run.xml
+*.synctex.gz
+*.toc
