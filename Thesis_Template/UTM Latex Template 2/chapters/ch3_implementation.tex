@@ -1,0 +1,228 @@
+\chapter{IMPLEMENTATION}
+\label{ch:implementation}
+
+This chapter describes how the design from Chapter~\ref{ch:requirements} was turned into a working system.
+It presents the technologies used, the core components of the solution,
+the way the components are integrated, and the main difficulties encountered during development.
+Code is shown only where it explains an important idea; complete source files belong in the appendices
+or in the repository of the project.
+
+\section{Technology Stack}
+
+The technology stack lists the programming languages, frameworks, libraries, databases and tools
+used to build the system, as summarized in Table~\ref{tbl:stack}.
+For every technology, the report states its version and the reason why it was chosen,
+preferably by comparing it with at least one alternative.
+
+\begin{table}[H]
+\caption{Technology Stack of the Sample Project}
+\label{tbl:stack}
+\begin{tabularx}{\textwidth}{|p{3.2cm}|p{3.6cm}|Y|}
+  \hline
+  \textbf{Layer} & \textbf{Technology} & \textbf{Reason for the choice} \\
+  \hline
+  Frontend & JavaScript, HTML, CSS & Runs in every modern browser without installation \\
+  \hline
+  Real-time updates & WebSocket & Pushes sensor data to the dashboard with low latency \\
+  \hline
+  Backend & Node.js 22 & Same language on client and server, non-blocking input/output \\
+  \hline
+  Storage & localStorage & Keeps the event log in the browser without a separate database \\
+  \hline
+  Testing & Jest & Widely used, fast, integrated with the build tools \\
+  \hline
+  Version control & Git, GitHub & Collaboration through branches and pull requests \\
+  \hline
+\end{tabularx}
+\end{table}
+
+The justification relies on the requirements rather than on personal preference.
+For example, Node.js was chosen over a Python backend because the non-blocking event loop
+handles many simultaneous WebSocket connections efficiently (NFR~14),
+and because using the same language on the client and the server reduces the learning effort of the team.
+Where several options were equivalent, the decision can also be based on the experience of the team
+or on the quality of the documentation, as long as this is stated honestly.
+
+The section also mentions the development tools that influenced the work:
+the integrated development environment, the build and package management tools,
+the continuous integration pipeline, and the project management tools used by the team,
+such as an issue tracker or a Kanban board.
+Versions are given because the behaviour of libraries changes between releases,
+and a reader who wants to reproduce the results needs to install exactly the same ones.
+
+Licences are checked as well: every third-party library has a licence that allows its use in the project,
+and libraries with restrictive licences are avoided when the result may become a commercial product.
+A short paragraph on licensing shows that the team is aware of the legal side of software development.
+
+Finally, the section briefly describes how the development environment is set up,
+for example the commands required to install the dependencies and start the application locally.
+These instructions are kept short in the report and given in full in the README file of the repository,
+which is referenced in an appendix together with the link to the deployed application, if one exists.
+A reader who follows them should be able to run the system without asking the team for help.
+
+If the stack changed during the project, for example because a library proved unsuitable,
+the change and its reason are mentioned here or in Section~3.4,
+so that the final description matches the system that was actually delivered.
+A table such as Table~\ref{tbl:stack} is usually followed by one paragraph per layer,
+explaining the role of each technology in more detail than the table allows.
+Libraries that are used only during development, such as testing or formatting tools,
+are listed separately from those that are part of the delivered application.
+
+
+\section{Core Components}
+
+This section is replaced by one or more sections specific to the topic of the project,
+numbered 3.2, 3.3 and so on, while the remaining sections of the chapter are renumbered accordingly.
+A system development project describes its main modules, for example the simulation engine,
+the dashboard and the API; a research project describes the dataset, the methods or models
+and the experimental setup.
+Subsections numbered 3.2.1 are not used: each important component receives its own section instead.
+
+In the sample project, the core component is the simulation engine.
+At every step, it updates the temperature of the reactor core according to formula~(\ref{eq:temp}):
+\begin{equation}
+\label{eq:temp}
+T_{k+1} = T_k + \alpha P_k - \beta C_k,
+\end{equation}
+\noindent where $T_k$ -- the core temperature at step $k$, in degrees Celsius;\\
+\hspace*{\parindent}$\alpha$ -- the heating coefficient of the core;\\
+\hspace*{\parindent}$P_k$ -- the thermal power produced at step $k$;\\
+\hspace*{\parindent}$\beta$ -- the efficiency of the cooling system;\\
+\hspace*{\parindent}$C_k$ -- the coolant flow at step $k$.
+
+Formulas are centred, numbered within each chapter with the number at the right margin,
+referenced in the text before they appear, and every symbol is explained directly below them,
+in the order in which it appears.
+Formula~(\ref{eq:temp}) shows that the temperature remains stable only when
+the cooling term $\beta C_k$ compensates the heating term $\alpha P_k$.
+Its implementation is the main loop of the reactor, shown in Listing~\ref{listing:reactor_loop}.
+
+\begin{listing}[H]
+\begin{minted}{javascript}
+let reactorCoreTemp = 0;
+const maxTemp = "9000";
+const cooling = true;
+
+function startReactor() {
+  while (reactorCoreTemp < maxTemp) {
+    reactorCoreTemp += Math.random() * 10;
+    if (cooling = false) {
+      reactorCoreTemp -= 50;
+    }
+    setTimeout(() => console.log("Core temp:", reactorCoreTemp), 1000);
+  }
+  alert("Critical temperature reached! Initiate meltdown protocol.");
+}
+
+startReactor();
+\end{minted}
+\caption{Main Reactor Loop \cite{Sarkar2020OAuth}}
+\label{listing:reactor_loop}
+\end{listing}
+
+Source code is written in Courier New, 10~pt, with single line spacing.
+Each listing is explained in the text: the reader is told what the code does,
+which part of the design it implements, and which details deserve attention.
+In Listing~\ref{listing:reactor_loop}, for instance, the condition \verb|cooling = false|
+assigns a value instead of comparing it, a classic bug that is discussed in Section~3.4.
+
+
+\section{System Integration and Data Flow}
+
+This section explains how the components work together as one system.
+It follows the data from the moment it enters the system until it is stored or displayed,
+which makes the interactions between the components easier to understand than separate descriptions.
+In the sample project, a command issued by the operator passes through the following stages:
+\begin{enumerate}
+\item the operator changes the position of a control rod on the dashboard;
+\item the interface validates the value and sends a REST request to the server;
+\item the server authenticates the request and forwards the command to the simulation engine;
+\item the engine computes the new state and publishes the sensor data:
+  \begin{enumerate}
+  \item the dashboard receives the data through the WebSocket and updates the indicators;
+  \item the event log records the command and the resulting state;
+  \end{enumerate}
+\item the interface confirms the operation to the operator.
+\end{enumerate}
+
+The interfaces between the components are described precisely:
+the endpoints of the API with their methods, parameters and responses,
+the format of the messages exchanged through the WebSocket,
+and the structure of the data saved in the storage.
+An excerpt from the API specification, or a table with the main endpoints, is usually sufficient in the chapter,
+while the complete specification is placed in an appendix.
+
+Integration also covers the external services used by the system,
+such as authentication providers, payment gateways or third-party APIs,
+together with the way failures of these services are handled.
+A system that depends on an external API, for example, shows what happens when the API is slow or unavailable:
+whether the request is retried, whether cached data is displayed, and how the user is informed.
+
+The configuration of the system is mentioned as well:
+environment variables, configuration files and secrets such as API keys,
+which are never stored in the repository.
+The deployment process, from the source code to the running application,
+is summarized here and analysed from the cost point of view in Chapter~\ref{ch:evaluation}.
+A figure showing the data flow, or a sequence diagram from Section~2.4, can be referenced
+instead of repeating the same information in text.
+
+Error handling is part of the integration as well.
+The section explains how errors are detected, reported and logged at the boundaries between components:
+invalid input is rejected by the interface before it reaches the server,
+the server returns meaningful error codes and messages,
+and unexpected failures are written to the log with enough context to be investigated later.
+A consistent strategy for handling errors makes the system easier to test and to maintain,
+and it is one of the aspects that evaluators examine when they review the source code.
+
+Security is considered at every integration point as well:
+data received from another component is validated, communication channels are encrypted,
+and each component receives only the permissions it needs to perform its task.
+
+
+\section{Implementation Challenges and Solutions}
+
+No project is implemented exactly as planned.
+This section presents the most important problems encountered during development,
+the alternatives that were considered, and the solutions that were finally adopted.
+It shows the ability of the team to analyse problems and make technical decisions,
+which is one of the main learning outcomes of a project-based course.
+
+Each challenge is described in the same way: the context in which it appeared,
+its cause, the possible solutions, the chosen solution and the result.
+In the sample project, the first challenge was the bug shown in Listing~\ref{listing:reactor_loop}:
+the assignment \verb|cooling = false| inside the condition disabled the cooling system permanently.
+The cause was identified with unit tests that compared the simulated temperature with the expected values,
+and the problem was solved by enabling a linter rule that forbids assignments inside conditions.
+
+The second challenge was the blocking \verb|while| loop, which froze the browser tab
+because JavaScript executes the interface and the simulation on the same thread.
+Two solutions were considered: moving the simulation to a Web Worker,
+or splitting it into short steps scheduled with timers.
+The Web Worker was chosen because it keeps the interface responsive even when the simulation is heavy,
+and the complete parser of the configuration files, written during this refactoring,
+is included in Appendix~\ref{appendix:bucket_call} because it takes more than half of a page.
+
+Challenges are not only technical: changes of requirements, delays caused by external dependencies,
+or the coordination of the team are also discussed when they had a real impact on the result.
+The section ends with the lessons learned, which are useful both for the team
+and for future students who work on similar projects.
+
+The third challenge in the sample project concerned the real-time updates of the dashboard.
+In the first version, the interface asked the server for new data every second,
+which produced many unnecessary requests and a visible delay when the state of the reactor changed quickly.
+Replacing the periodic requests with a WebSocket stream reduced both the network traffic
+and the delay between a change in the simulation and its display on the dashboard.
+The decision was validated by measuring the delay before and after the change,
+and the measurements are reported in Chapter~\ref{ch:evaluation}.
+
+Challenges are presented with evidence rather than general statements.
+Error messages, measurements taken before and after a change, or short code fragments that show the problem
+make the description concrete and allow the reader to understand the solution.
+At the same time, the section does not become a diary of every small bug fixed during the project:
+only the problems that influenced the design, the schedule or the quality of the result are included,
+and three to five well-documented challenges are usually enough.
+The solutions are linked to the relevant parts of the design and to the tests that confirm them,
+which shows that each problem was not only fixed but also prevented from appearing again.
+
+A short summary closes the chapter, stating how much of the planned functionality was implemented
+and which parts, if any, were postponed.

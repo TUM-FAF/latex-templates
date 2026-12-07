@@ -1,0 +1,65 @@
+% Appendices contain only the large items that do not fit in the main text
+% according to the guidelines: tables or figures over 75% of a page, code over
+% 50% of a page. Each appendix is referenced from the main text.
+
+\appendixchapter{Some Code}
+\label{appendix:bucket_call}
+
+\begin{listing}[H]
+\inputminted{js}{src/code.js}
+\caption{Parser of the Configuration Files}
+\label{listing:parser}
+\end{listing}
+
+
+\appendixchapter{Some Table}
+\label{appendix:tests}
+
+\begin{longtable}{|p{1.5cm}|p{2.2cm}|p{\LTrest{4}{1.5cm+2.2cm+1.6cm}}|p{1.6cm}|}
+  \longtablecaption{Test Cases of the System}\label{tbl:tests}\\
+  \hline
+  \textbf{Code} & \textbf{Requirement} & \textbf{Scenario and expected result} & \textbf{Status} \\
+  \hline
+\endfirsthead
+  \tablecontinuation{4}
+  \hline
+  \textbf{Code} & \textbf{Requirement} & \textbf{Scenario and expected result} & \textbf{Status} \\
+  \hline
+\endhead
+  TC 1  & a) & The simulation advances one step per event-loop cycle & passed \\ \hline
+  TC 2  & a) & The core temperature follows formula (3.1) for constant power and coolant flow & passed \\ \hline
+  TC 3  & a) & The simulation keeps running when the browser tab is in the background & passed \\ \hline
+  TC 4  & a) & Pausing and resuming the simulation preserves the reactor state & passed \\ \hline
+  TC 5  & b) 1) & The dashboard displays the core temperature with a delay below one second & passed \\ \hline
+  TC 6  & b) 1) & The temperature is shown in degrees Celsius with one decimal & passed \\ \hline
+  TC 7  & b) 2) & The radiation level indicator updates when the control rods are moved & passed \\ \hline
+  TC 8  & b) 2) & The radiation level is shown in red above the safety threshold & passed \\ \hline
+  TC 9  & b) 3) & The coolant flow indicator shows zero when the pump is stopped & passed \\ \hline
+  TC 10 & b) 3) & The coolant flow indicator returns to normal when the pump restarts & passed \\ \hline
+  TC 11 & c) & Pressing the SCRAM button inserts all control rods and stops the reaction & passed \\ \hline
+  TC 12 & c) & Pressing the SCRAM button twice does not produce an error & passed \\ \hline
+  TC 13 & c) & The SCRAM command is processed in less than 200 ms & passed \\ \hline
+  TC 14 & c) & The SCRAM button remains available when the server connection is lost & passed \\ \hline
+  TC 15 & d) & Dragging a control rod changes the reactivity of the core & passed \\ \hline
+  TC 16 & d) & Dragging a control rod beyond its limits is prevented by the interface & passed \\ \hline
+  TC 17 & d) & Control rods can also be moved with the keyboard & passed \\ \hline
+  TC 18 & d) & Removing all control rods at once is not possible with a single action & passed \\ \hline
+  TC 19 & e) & Every command of the operator is saved in the event log with a timestamp & passed \\ \hline
+  TC 20 & e) & The event log is preserved after the page is reloaded & passed \\ \hline
+  TC 21 & e) & The event log can be exported in CSV format & passed \\ \hline
+  TC 22 & e) & The oldest entries are removed when the storage limit is reached & passed \\ \hline
+  TC 23 & f) & A flashing warning appears when the temperature exceeds the safety threshold & passed \\ \hline
+  TC 24 & f) & The warning disappears when the temperature returns below the threshold & passed \\ \hline
+  TC 25 & f) & Warnings are also indicated by an icon, not only by colour & passed \\ \hline
+  TC 26 & g) & The API streams Geiger counter data to one subscriber & passed \\ \hline
+  TC 27 & g) & The API streams Geiger counter data to 50 subscribers simultaneously & passed \\ \hline
+  TC 28 & g) & The API streams Geiger counter data to 85 subscribers simultaneously & passed \\ \hline
+  TC 29 & g) & The API streams Geiger counter data to 100 subscribers simultaneously & failed \\ \hline
+  TC 30 & g) & A subscriber that disconnects is removed from the stream without errors & passed \\ \hline
+  TC 31 & g) & Unauthenticated requests to the API are rejected & passed \\ \hline
+  TC 32 & g) & The API returns an error message for malformed requests & passed \\ \hline
+  TC 33 & NFR 10 & The interface works in the latest versions of Chrome, Firefox, Safari and Edge & passed \\ \hline
+  TC 34 & NFR 11 & The interface is usable on screens from 13 to 32 inches & passed \\ \hline
+  TC 35 & NFR 19 & All interface texts are available in Romanian and English & passed \\ \hline
+  TC 36 & NFR 20 & The interface passes an automated WCAG 2.1 AA accessibility check & passed \\ \hline
+\end{longtable}

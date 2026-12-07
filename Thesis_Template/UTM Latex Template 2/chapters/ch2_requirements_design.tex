@@ -1,0 +1,277 @@
+\chapter{REQUIREMENTS AND SOLUTION DESIGN}
+\label{ch:requirements}
+
+In any mission-critical system, especially one that casually toys with the forces that power the sun, a clearly defined set of requirements is the thin red line between a safe, controlled simulation and an all-you-can-explode buffet. This chapter delineates the specifications that the JavaScript-powered nuclear reactor must meet to function (somewhat) reliably, and then describes the design that satisfies them: the architecture, the behaviour and the structure of the system.
+
+\section{Functional Requirements}
+
+This section may contain use-case diagrams, such as the ones in
+Figure~\ref{fig:frog2} and Figure~\ref{fig:frog3}.
+The exact content of each chapter should be confirmed with the coordinator.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.25\linewidth]{img/frog.jpg}
+\caption{\label{fig:frog2}The Width of Each Picture Is Set Manually}
+\end{figure}
+
+Two figures are never placed directly one after another: at least one paragraph separates them.
+Figure~\ref{fig:frog2} shows the main actor of the system, the reactor operator,
+while Figure~\ref{fig:frog3} shows an image taken from an external source,
+which is therefore cited in its caption.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.3\linewidth]{img/frog.jpg}
+\caption{\label{fig:frog3}Images From the Internet Are Cited Like This \cite{greenwade93}}
+\end{figure}
+
+When a list is referenced in the text, the guidelines require its items to be labelled
+with lowercase Latin letters followed by a closing parenthesis,
+and the second level with Arabic numerals followed by a closing parenthesis.
+No other symbols are allowed, and each item is at most one sentence long.
+The functional requirements of the system are the following:
+
+\begin{enumerate}
+    \item the system shall simulate nuclear fission reactions using the JavaScript event loop;
+    \item the system shall provide real-time status updates via a dynamic web interface:
+    \begin{enumerate}
+        \item core temperature;
+        \item radiation levels;
+        \item coolant flow;
+    \end{enumerate}
+    \item the system shall allow the user to initiate an emergency shutdown (SCRAM) through a dedicated button;
+    \item the system shall implement a virtual control rod insertion mechanism using draggable UI components;
+    \item the system shall log all critical events to the browser's localStorage;
+    \item the system shall visualize hazard warnings using CSS animations;
+    \item the system shall provide a Node.js API endpoint that streams simulated Geiger counter data.
+\end{enumerate}
+
+Requirement b) groups three indicators that are displayed on the same dashboard.
+
+\section{Non-functional Requirements}
+
+The non-functional requirements are listed in Table~\ref{tbl:nfr}.
+The table continues on the next page, so it is typeset with the \verb|longtable| environment:
+on every following page the label ``Continuation of table 2.1'' and the table name are printed on the right,
+and the column headers are repeated, as required by the guidelines.
+
+\begin{longtable}{|p{1.6cm}|p{3.6cm}|p{\LTrest{3}{1.6cm+3.6cm}}|}
+  \longtablecaption{Non-Functional Requirements}\label{tbl:nfr}\\
+  \hline
+  \textbf{ID} & \textbf{Category} & \textbf{Description} \\
+  \hline
+\endfirsthead
+  \tablecontinuation{3}
+  \hline
+  \textbf{ID} & \textbf{Category} & \textbf{Description} \\
+  \hline
+\endhead
+  \hline
+\endfoot
+  NFR 1  & Performance   & The dashboard shall refresh the core temperature at least once per second. \\ \hline
+  NFR 2  & Performance   & The SCRAM command shall be processed in less than 200 ms. \\ \hline
+  NFR 3  & Availability  & The simulation shall have an uptime of at least 60\% per day. \\ \hline
+  NFR 4  & Reliability   & The event log shall survive a page reload. \\ \hline
+  NFR 5  & Usability     & A new operator shall learn the main controls in under 10 minutes. \\ \hline
+  NFR 6  & Usability     & All hazard indicators shall be distinguishable without relying on colour alone. \\ \hline
+  NFR 7  & Security      & Access to the control panel shall require authentication. \\ \hline
+  NFR 8  & Security      & All API traffic shall be encrypted using TLS 1.3. \\ \hline
+  NFR 9  & Security      & Failed login attempts shall be rate-limited. \\ \hline
+  NFR 10 & Portability   & The interface shall run in the latest two versions of major browsers. \\ \hline
+  NFR 11 & Portability   & The interface shall be usable on screens from 13 to 32 inches. \\ \hline
+  NFR 12 & Maintainability & The source code shall follow a documented style guide. \\ \hline
+  NFR 13 & Maintainability & Unit test coverage shall be at least 70\%. \\ \hline
+  NFR 14 & Scalability   & The Geiger counter API shall support 100 concurrent subscribers. \\ \hline
+  NFR 15 & Scalability   & The log storage shall handle one million events. \\ \hline
+  NFR 16 & Compliance    & Personal data of operators shall be processed according to GDPR. \\ \hline
+  NFR 17 & Auditability  & Every operator action shall be recorded with a timestamp. \\ \hline
+  NFR 18 & Auditability  & Logs shall be exportable in CSV format. \\ \hline
+  NFR 19 & Localization  & The interface shall be available in Romanian and English. \\ \hline
+  NFR 20 & Accessibility & The interface shall meet WCAG 2.1 level AA. \\ \hline
+  NFR 21 & Recoverability & The state of the reactor shall be restorable from the last snapshot. \\ \hline
+  NFR 22 & Recoverability & Snapshots shall be created every 5 minutes. \\ \hline
+  NFR 23 & Observability & The system shall expose health metrics for monitoring tools. \\ \hline
+  NFR 24 & Observability & Critical errors shall trigger a notification within 30 seconds. \\ \hline
+  NFR 25 & Documentation & A user manual shall be provided for operators. \\ \hline
+  NFR 26 & Documentation & The API shall be described using the OpenAPI specification. \\ \hline
+  NFR 27 & Energy        & The interface shall not exceed 5\% CPU usage when idle. \\ \hline
+  NFR 28 & Safety        & No single UI action shall remove all control rods at once. \\
+\end{longtable}
+
+The requirements in Table~\ref{tbl:nfr} are verified during testing.
+Each non-functional requirement is measurable, so that it can be confirmed or rejected objectively:
+a statement such as ``the system shall be fast'' cannot be tested,
+while ``the SCRAM command shall be processed in less than 200 ms'' can.
+The identifiers in the first column are reused in the testing chapter,
+where every requirement is linked to the test cases that verify it.
+The list is prioritized together with the mentor, for example with the MoSCoW method,
+so that the most important qualities of the system are addressed first when time is limited.
+
+
+\section{Architecture Overview}
+
+The architecture overview presents the system as a set of high-level components,
+their responsibilities and the way they communicate.
+It is the bridge between the requirements and the detailed design:
+every component exists because one or more requirements need it.
+The architecture of the sample project is shown in Figure~\ref{fig:architecture}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw, thick, rounded corners=2pt, align=center, minimum width=3.2cm, minimum height=1.2cm, font=\small},
+    arr/.style={-{Latex[length=2.5mm]}, thick},
+    lbl/.style={font=\footnotesize}]
+  \node[box] (ui)  at (0,0)     {Web interface\\(browser)};
+  \node[box] (api) at (6.5,0)   {Node.js server\\(simulation API)};
+  \node[box] (sim) at (13,0)    {Reactor\\simulation engine};
+  \node[box] (log) at (0,-3)    {Event log\\(localStorage)};
+  \node[box] (gc)  at (6.5,-3)  {Geiger counter\\stream};
+  \draw[arr] (ui) -- node[lbl, above]{REST commands} (api);
+  \draw[arr] (api) -- node[lbl, above]{control signals} (sim);
+  \draw[arr] (sim) |- node[lbl, above, pos=0.75]{sensor data} (gc);
+  \draw[{Latex[length=2.5mm]}-, thick] (ui.south east) -- node[lbl, above, sloped]{WebSocket} (gc.north west);
+  \draw[arr] (ui) -- node[lbl, left]{events} (log);
+\end{tikzpicture}
+\caption{\label{fig:architecture}Architecture of the Reactor Simulator}
+\end{figure}
+
+The web interface sends the commands of the operator to the server through a REST API.
+The server forwards them as control signals to the simulation engine,
+which computes the new state of the reactor at every step.
+The resulting sensor data is published as a stream, which the interface receives through a WebSocket
+and displays on the dashboard, while every action of the operator is stored in the event log.
+
+The description of each component states its responsibility, the technologies it uses,
+and the requirements it satisfies, for example ``the event log satisfies requirement e)
+and NFR~4''.
+The architectural style is named explicitly (client--server, layered, microservices, event-driven)
+and the choice is justified by the non-functional requirements:
+a client--server architecture is sufficient for a single operator,
+while support for many simultaneous users would require a scalable, distributed design.
+External services, such as authentication providers or cloud storage, also appear in the diagram,
+because the system depends on them.
+
+Diagrams drawn with TikZ, as Figure~\ref{fig:architecture}, scale without loss of quality;
+diagrams exported from other tools are inserted as PNG or, preferably, as PDF images.
+
+The architecture is evaluated against the main quality attributes before the detailed design begins.
+For each important non-functional requirement, the section explains which architectural decision supports it:
+the separation of the simulation engine from the interface supports maintainability,
+the WebSocket stream supports the real-time refresh of the dashboard,
+and the stateless REST API allows several server instances to be started if the number of users grows.
+Decisions that were considered and rejected are mentioned as well, together with the reason for rejecting them,
+because they show that the chosen architecture is the result of a deliberate analysis.
+When the system integrates with existing infrastructure, such as a university authentication service,
+the constraints imposed by that infrastructure are described here,
+since they often determine the technologies that can be used in the implementation.
+
+
+\section{Behavioural Modelling}
+
+Behavioural models describe what the system does over time:
+how the users interact with it, in which order the operations are executed,
+and how the state of the main objects changes.
+They are expressed with UML diagrams, each introduced in the text, numbered and followed by an explanation.
+Four kinds of behavioural diagrams are commonly used:
+\begin{itemize}
+\item use case diagrams, which show the actors and the functions available to each of them;
+\item activity diagrams, which show the flow of a process, including decisions and parallel branches;
+\item sequence diagrams, which show the messages exchanged between components for one scenario;
+\item state diagrams, which show the states of an object and the events that change them.
+\end{itemize}
+
+The use case diagram is usually the first one, because it summarizes the functional requirements
+from Section~2.1 from the point of view of the actors.
+In the sample project, the actors are the operator, who controls the reactor,
+and the instructor, who prepares the training scenarios and reviews the event log.
+Each use case is named with a verb and an object, such as ``initiate emergency shutdown''
+or ``review event log'', and the most important ones are detailed in a table
+with the preconditions, the main flow, the alternative flows and the postconditions.
+
+Sequence diagrams are drawn only for the scenarios that are important or non-trivial.
+For the emergency shutdown, the sequence starts with the operator pressing the SCRAM button,
+continues with the request sent to the server and the command sent to the simulation engine,
+and ends with the confirmation displayed on the dashboard and the entry written to the event log.
+Such a diagram makes the response time requirement (NFR~2) easier to analyse,
+because every step that contributes to the delay is visible.
+
+The state diagram of the reactor shows the states ``stopped'', ``starting'', ``running'',
+``overheating'' and ``shut down'', together with the events that trigger the transitions between them.
+It helps to verify that no sequence of user actions leads to an undefined state,
+which is particularly important for safety-related software.
+
+The diagrams are kept consistent with each other and with the requirements:
+an action that appears in a sequence diagram corresponds to a use case,
+and a state that appears in a state diagram is reachable through the described scenarios.
+Diagrams that take more than 75\% of a page are moved to an appendix.
+
+Behavioural models are also a useful tool for discussing the system with the users and the mentor
+before the implementation starts.
+A misunderstanding discovered in a sequence diagram costs minutes to correct,
+while the same misunderstanding discovered in the code may cost days.
+For this reason, the diagrams are reviewed by the whole team and validated with the mentor,
+and the final versions are the ones that correspond to the implemented system.
+
+Every diagram is accompanied by a paragraph that explains it, because a diagram without explanation
+leaves the reader to guess which elements are important.
+The explanation follows the order of the diagram, for example from the first message of a sequence to the last,
+and points out the decisions, alternatives and error cases that the diagram contains.
+
+
+\section{Structural Modelling}
+
+Structural models describe how the system is built: its classes, components, data and deployment.
+While behavioural models answer the question ``what happens?'',
+structural models answer ``what exists and how is it connected?''.
+The following diagrams are commonly included:
+\begin{itemize}
+\item class diagrams, which show the main classes, their attributes, methods and relationships;
+\item component diagrams, which show the software modules and their interfaces;
+\item deployment diagrams, which show the hardware nodes and the software running on each of them;
+\item entity--relationship diagrams, which show the structure of the database.
+\end{itemize}
+
+The class diagram focuses on the domain classes that carry the logic of the system,
+not on every helper class generated by a framework.
+In the sample project, the central classes are \texttt{Reactor}, \texttt{ControlRod},
+\texttt{CoolingSystem}, \texttt{Sensor} and \texttt{EventLog}.
+The \texttt{Reactor} aggregates several control rods and one cooling system,
+and notifies the sensors whenever its state changes, which is a typical application
+of the Observer design pattern.
+Design patterns used in the project are named and justified in the text.
+
+The data model is presented as an entity--relationship diagram, followed by a short description
+of each entity and of the constraints that guarantee the integrity of the data,
+such as primary keys, foreign keys and unique values.
+When a non-relational database is used, the structure of the stored documents
+is described instead, with an example of a typical document.
+
+The deployment diagram shows where each component runs in production:
+for example, the static files of the interface on a content delivery network,
+the Node.js server in a container on a cloud platform, and the database as a managed service.
+It is the basis for the deployment and cost considerations discussed in Chapter~\ref{ch:evaluation}.
+
+Together, the behavioural and structural models give a complete picture of the solution
+before any code is written.
+They are revised during the implementation if the design changes,
+so that the final report describes the system that was actually built.
+A short summary at the end of the chapter connects the design to the implementation
+that follows in Chapter~\ref{ch:implementation}.
+
+The level of detail of the structural models depends on the size of the project.
+A small system may need only a class diagram and a database diagram,
+while a distributed system also needs component and deployment diagrams
+to explain how the parts are separated and where they run.
+In every case, the diagrams are drawn with a dedicated tool, such as PlantUML, draw.io or StarUML,
+and exported at a resolution that keeps all labels readable when printed.
+Hand-drawn sketches and photographs of whiteboards are not accepted in the final report.
+The names used in the diagrams, such as class names and table names,
+are identical to the names used in the code, so that the reader can move easily
+from the design to the implementation described in the next chapter.
+
+When the project reuses an existing data model or a public API,
+its structure is described briefly and the source is cited,
+so that the reader can distinguish the parts designed by the team from those adopted from others.
+

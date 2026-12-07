@@ -1,0 +1,220 @@
+\chapter{EVALUATION AND RESULTS}
+\label{ch:evaluation}
+
+This chapter shows to what extent the implemented system achieves the goal and objectives of the project.
+It describes how the evaluation was performed, presents the results obtained,
+analyses them, and discusses the limitations, costs and deployment of the solution.
+The evaluation is based on evidence: measurements, test results and feedback from real users.
+
+\section{Evaluation Methodology}
+
+The methodology explains how the system was evaluated, in enough detail for another team to repeat the evaluation.
+It states what is measured, how, under which conditions and with which tools.
+The criteria come from the requirements: every functional requirement is verified by tests,
+and every non-functional requirement from Table~\ref{tbl:nfr} is checked with a measurable metric.
+
+Several evaluation methods are usually combined:
+\begin{itemize}
+\item unit and integration tests, which verify that the components behave as specified;
+\item performance measurements, such as response time, throughput and resource usage;
+\item usability testing with representative users, followed by a questionnaire or an interview;
+\item security testing, for example static analysis or a scan for known vulnerabilities.
+\end{itemize}
+
+Measurements are repeated several times, because a single value can be affected by random factors.
+The reported value is the mean of $n$ repeated measurements, computed according to formula~(\ref{eq:mean}):
+\begin{equation}
+\label{eq:mean}
+\bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n} = \frac{1}{n}\sum_{i=1}^{n} x_i,
+\end{equation}
+\noindent where $\bar{x}$ -- the mean value of the metric;\\
+\hspace*{\parindent}$x_i$ -- the value obtained in the $i$-th measurement;\\
+\hspace*{\parindent}$n$ -- the number of measurements.
+
+The mean is reported together with a measure of dispersion, such as the standard deviation,
+so that the reader can judge how stable the results are.
+
+The test environment is described precisely: the hardware, the operating system,
+the browser and its version, the network conditions and the amount of data used.
+For the usability evaluation, the number and profile of the participants are given,
+for example ``twelve second-year students without prior experience in nuclear physics'',
+together with the tasks they performed and the questionnaire used,
+such as the System Usability Scale.
+When the results are compared with an existing solution or with a baseline,
+the comparison is performed under the same conditions.
+
+The methodology also defines the success criteria in advance, before the results are known.
+For each metric, the target value comes from the requirements, for example a response time below 200~ms,
+and the result is later classified as met or not met by comparing it with this target.
+Defining the criteria in advance prevents the temptation to adjust them after the measurements,
+which would make the evaluation less credible.
+
+The tools used for the evaluation are named with their versions, for example the testing framework,
+the load-testing tool or the questionnaire platform, so that the measurements can be reproduced.
+
+Any data collected from participants is anonymized, and their consent is obtained before the evaluation.
+
+
+\section{Results}
+
+This section presents the results objectively, without interpreting them yet.
+Numerical results are grouped in tables, such as Table~\ref{tbl:results},
+and their evolution over time or their distribution is shown in charts, such as Figure~\ref{fig:results}.
+
+\begin{table}[H]
+\caption{Measured Values of the Main Non-functional Requirements}
+\label{tbl:results}
+\begin{tabularx}{\textwidth}{|p{1.8cm}|Y|p{3cm}|p{3cm}|p{1.6cm}|}
+  \hline
+  \textbf{ID} & \textbf{Metric} & \textbf{Target} & \textbf{Measured} & \textbf{Met} \\
+  \hline
+  NFR 1 & Dashboard refresh interval & $\leq 1$ s & 0.5 s & yes \\
+  \hline
+  NFR 2 & SCRAM processing time & $< 200$ ms & 142 ms & yes \\
+  \hline
+  NFR 13 & Unit test coverage & $\geq 70$\% & 74\% & yes \\
+  \hline
+  NFR 14 & Concurrent subscribers & 100 & 85 & no \\
+  \hline
+  NFR 27 & CPU usage when idle & $\leq 5$\% & 3\% & yes \\
+  \hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tbl:results} shows that four of the five measured requirements were met.
+The number of concurrent subscribers supported by the server remained below the target,
+which is analysed in Section~4.3.
+The distribution of the data between the nodes of the system during a rebalancing test
+is shown in Figure~\ref{fig:results}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{img/graph.png}
+\caption{\label{fig:results}Data Size Across Nodes During Rebalancing}
+\end{figure}
+
+Every chart has a title, labelled axes with units, and a legend when several series are shown.
+The text states what the chart shows, for example that the amount of data on the new nodes
+increases rapidly after 850~ms, while the amount on the old nodes decreases,
+until the data is evenly distributed.
+Screenshots of the final interface can also be included here, each with a short explanation,
+and the results of the usability evaluation are summarized, for example as the average score of the questionnaire.
+Detailed test logs and the complete answers of the participants are placed in the appendices;
+the test cases of the sample project, for example, are listed in Appendix~\ref{appendix:tests}.
+
+Results that were not favourable are reported in the same way as the favourable ones;
+omitting them would give a false picture of the system and would be noticed by the evaluation committee.
+
+Each result is linked to the requirement or objective it verifies, using the identifiers introduced earlier,
+so that the reader can check the coverage of the evaluation at a glance.
+
+
+\section{Analysis and Discussion}
+
+The analysis interprets the results presented in the previous section.
+It explains why the results are as they are, compares them with the targets and with the existing solutions,
+and draws conclusions about the quality of the system.
+While the results section answers the question ``what was obtained?'',
+this section answers ``what does it mean?''.
+
+Each important result is discussed separately.
+In the sample project, the response time of the emergency shutdown, 142~ms,
+is well below the target of 200~ms, which confirms that the event-driven architecture
+described in Section~2.3 is suitable for real-time control.
+The number of concurrent subscribers, on the other hand, did not reach the target:
+profiling showed that the server serializes the sensor data separately for every client.
+Serializing the data once per step and sending the same message to all clients
+is expected to solve the problem, and it is proposed as an improvement.
+
+The results are also compared with the existing solutions analysed in Section~1.3.
+The comparison shows where the proposed system is better, for example in accessibility and cost,
+and where it is weaker, for example in the accuracy of the physical model.
+An honest discussion of the weaknesses is more convincing than a list of advantages only,
+and it demonstrates a critical understanding of the work.
+
+Unexpected results deserve particular attention.
+If the users found a feature difficult to use, or if a component performed better than expected,
+the possible causes are discussed, even when they cannot be confirmed within the project.
+The section ends by assessing each objective formulated in Section~1.4
+as achieved, partially achieved or not achieved, with a short justification.
+This assessment is the basis for the conclusions of the report,
+which summarize the outcome of the project without repeating the detailed analysis.
+
+The discussion also considers the threats to the validity of the evaluation.
+A small number of participants, a test environment that differs from the real one,
+or participants who already knew the team may influence the results.
+Naming these threats does not weaken the report; on the contrary, it shows that the results
+were examined critically and that the conclusions are drawn with the appropriate caution.
+For the sample project, the usability results are valid for students of the same profile
+but cannot be generalized to professional operators without a further study.
+
+Finally, the analysis links the results back to the problem defined in Section~1.1.
+The question is not only whether the system works, but whether it solves the problem
+for the people who experience it.
+Feedback from the users, quotations from the interviews, or the change in a metric
+that describes the problem, such as the time needed to complete a training exercise,
+provide the strongest evidence that the project achieved its purpose.
+
+Where possible, the discussion is supported by references to similar studies,
+showing whether the results are consistent with those reported by other authors.
+
+
+\section{Limitations, Cost and Deployment Considerations}
+
+No system is perfect, and every project is limited by its time, budget and scope.
+This section states the limitations of the solution clearly, so that the reader understands
+in which conditions the results are valid.
+For the sample project, the main limitations are the simplified physical model,
+the support for a single operator per simulation, and the evaluation with a small group of students.
+
+The cost of the solution is estimated for its development and its operation.
+The development cost includes the working hours of the team and the tools or licences that were purchased;
+the operating cost includes hosting, domain names, third-party services and maintenance.
+An estimation of the monthly operating cost of the sample project is given in Table~\ref{tbl:cost}.
+
+\begin{table}[H]
+\caption{Estimated Monthly Operating Cost}
+\label{tbl:cost}
+\begin{tabularx}{\textwidth}{|Y|p{5.5cm}|p{3cm}|}
+  \hline
+  \textbf{Item} & \textbf{Service} & \textbf{Cost, USD} \\
+  \hline
+  Static hosting of the interface & Content delivery network & 0 \\
+  \hline
+  Backend server & Container, 1 vCPU, 1 GB RAM & 15 \\
+  \hline
+  Domain name & Annual fee divided by 12 & 1 \\
+  \hline
+  Monitoring and logs & Free tier of a monitoring service & 0 \\
+  \hline
+  \textbf{Total} & & \textbf{16} \\
+  \hline
+\end{tabularx}
+\end{table}
+
+The deployment considerations describe how the system is installed and operated in its target environment:
+the hosting platform, the deployment pipeline, the backup strategy, and the monitoring of the running application.
+Scalability is discussed in relation to the expected number of users:
+the sample project can serve one university course on a single small server,
+but a national deployment would require several servers behind a load balancer.
+
+Legal and ethical aspects are mentioned where relevant, for example the protection of personal data
+according to the GDPR, the licences of the libraries used, and the accessibility of the interface.
+Finally, the section indicates how the limitations could be removed in the future,
+which links it directly to the directions for future work presented in the conclusions.
+
+For projects that may continue after the course, this section can also outline a simple business model:
+who would pay for the solution, how much, and what the expected number of users is.
+Even a rough estimation shows whether the solution can be sustained in the long term,
+and it connects the technical work with the entrepreneurial perspective
+promoted by project-based learning.
+
+The limitations are listed in order of importance, starting with those that most affect the use of the system.
+For each limitation, the section indicates whether it results from a deliberate decision,
+such as the reduced scope of the project, or from a problem that could not be solved in the available time.
+This distinction helps the reader to understand which limitations are inherent to the approach
+and which could be removed with additional work, and it prepares the list of future improvements
+that is presented at the end of the report.
+
+The chapter ends with a short summary of the evaluation: the main results, the objectives that were achieved,
+and the most important limitations, which together prepare the reader for the conclusions of the report.

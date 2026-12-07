@@ -1,97 +1,149 @@
 \chapter{DOMAIN ANALYSIS}
+\label{ch:domain}
 
-There must be at least a single paragraph between a chapter and a section.
-Here you can simply summarize the chapter, like "In this chapter we will do this and that".
+At least one paragraph is placed between a chapter title and its first section.
+It briefly summarizes the chapter, for example: ``This chapter defines the problem,
+describes the domain, compares the existing solutions and identifies the gap addressed by the project''.
+The whole report is written in an impersonal style: first-person pronouns
+(``I'', ``we'') are not permitted by the formatting guidelines.
+Every section (subchapter) must be at least one full page long;
+when a section turns out shorter, it is extended or merged with a neighbouring one.
 
-\section{Problem Definition}
+\section{Problem Definition and Motivation}
 
-Here you explain why you've decided to do this thesis project.
-Was there no existing solution for a problem?
-Did you have an idea on how to improve an existing solution?
-Or perhaps you simply wanted to check a hypothesis,
-like "is JS a good language for building a nuclear reactor"?
+This section explains why the project was undertaken.
+Possible motivations include the absence of an existing solution to a problem,
+an idea for improving an existing solution,
+or the need to verify a hypothesis,
+such as ``is JavaScript a good language for building a nuclear reactor?''.
+The problem should be described from the point of view of the people affected by it,
+supported by facts, statistics or published studies, and not only by the opinion of the author.
 
-Notice how the section titles use Title Case.
-We weren't given any strict rules, but basically:
+A clear problem statement usually answers several questions:
+who experiences the problem, in which context it appears, how often it occurs,
+what consequences it has, and why the current ways of dealing with it are insufficient.
+Tools such as the 5W/2H model or the 5-Why model, described in the appendices of the
+PBL Methodological Guide, help to reach the root cause instead of a symptom.
+The answers are then summarized in one or two sentences that define the problem precisely,
+because the rest of the report, from the requirements to the evaluation, refers back to them.
+
+In the case of the sample project, the problem is the lack of browser-based tools
+that allow students to experiment with the control of a nuclear reactor
+without access to specialized simulators.
+Existing simulators are expensive, require installation on dedicated machines,
+and are rarely available outside research institutions.
+A web application, on the other hand, can be opened on any device with a modern browser,
+which makes the topic accessible to a much wider audience.
+
+The relevance of the problem is also discussed from a social and economic perspective.
+For example, the shortage of specialists in the energy sector, the interest of students
+in interactive learning materials, and the low cost of web technologies all support
+the decision to develop the project.
+Arguments of this kind show that the solution is useful beyond the classroom.
+
+The guidelines do not define a capitalization rule for section titles;
+this template uses Title Case, which means that:
 \begin{itemize}
-\item capitalize the principal words;
-\item capitalize prepositions and conjunctions of four letters or more;
-\item lowercase the articles the, a, and an.
+\item the principal words are capitalized;
+\item prepositions and conjunctions of four letters or more are capitalized;
+\item the articles the, a, and an are written in lowercase.
 \end{itemize}
 
-By the way, here is how to write simple lists:
+Simple lists are marked with dashes, as required by the guidelines:
 \begin{itemize}
-    \item first later is lowercase;
-    \item semicolon at the end;
-    \item period at the end of last item.
+    \item each item begins with a lowercase letter;
+    \item each item ends with a semicolon;
+    \item the last item ends with a period.
 \end{itemize}
 
-Cite your sources, and if you don't have any sources, do your research first!
+Every source must be cited in the text and listed in the references.
 Here are some popular scientific papers \cite{Sarkar2020OAuth, mcculloch1943logical,shannon1948mathematical,rumelhart1986learning,vaswani2017attention},
-articles \cite{he2016deep,brooks1987no,turing1950computing,dijkstra1968go,cerf1974protocol}
-and books \cite{knuth1974structured,knuth1997art,cormen2009introduction,aima2020,sipser2012introduction,tanenbaum2006structured}
-to showcase the bibliography formatting.
+articles \cite{he2016deep,brooks1987no,turing1950computing,dijkstra1968go,cerf1974protocol},
+books \cite{knuth1974structured,knuth1997art,cormen2009introduction,aima2020,sipser2012introduction,tanenbaum2006structured}
+and an online source \cite{pblworks} that showcase the IEEE bibliography format.
+The motivation of the team, for example a personal experience with the problem
+or an interest in the technologies involved, can be mentioned briefly,
+but the decisive arguments are always the needs of the users and the evidence that supports them.
 
-\section{Some Technical Concept}
 
-The next section can be an introduction to some technical concepts that your topic requires.
-Use diagrams, either your own or from the internet (in which case you have to cite them).
+\section{Domain Description and State of the Art}
 
-Floats (figures, tables and code listings) are not allowed to be at the top of the page,
-there should be at least a few lines separating them from the top.
-Also, they may not touch each other, there should be at least a few lines separating them.
-Look up how to use \verb|[!hb]| after \verb|\begin{figure}|, 
-this way Latex will aid you in placing them according to these rules.
+This section describes the domain in which the problem appears and the current state of knowledge in it.
+Diagrams may be original or taken from other sources, in which case they must be cited.
+According to the formatting guidelines, every figure is cited in the text
+and placed immediately after its first reference.
+The Figure~\ref{fig:diagram} illustrates this rule:
+it follows the paragraph that mentions it.
 
-\subsection{Subsection Example}
-
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.8\linewidth]{img/diagram.png}
 \caption{\label{fig:diagram}The Diagram Captions Are Also Title Case \cite{greenwade93}}
 \end{figure}
 
-A figure should appear in the same section it's referenced in, 
-so be careful that Latex doesn't place it in the next section because it couldn't fit in the current one.
-It can be placed before it is referenced though (I think, correct this if I'm wrong).
-This is one reason why sections should span at least one page,
-so that you have enough room to place the floating figures within it.
-If your sections are too small, simply merge them.
+The figure caption is centred, written in bold, has the form
+``Figure 1.1 -- Title'' and has no period at the end.
+Figures are numbered within each chapter, regardless of sections.
+A figure that takes more than 75\% of a page is moved to an appendix
+and referenced from the main text.
+Figures may be rotated to landscape orientation only inside the appendices.
 
-Notice how figure \ref{fig:diagram} couldn't fit on the page right after the section title where it was defined,
-so it was moved to the next page instead.
-But now it's at the top of the page, which UTM doesn't allow.
-So you have to move the definition of the figure somewhere else,
-in this case after this paragraph.
-Setting \verb|[!hb]| on the figure would make it go to the bottom of the page,
-leaving a big gap between this text and the figure,
-so that's not a solution.
+Placing the figure with the \verb|[H]| specifier (package \verb|float|)
+keeps it exactly where it is written, right after the paragraph that refers to it.
+If the figure does not fit on the remaining part of the page, it moves to the next page
+and leaves blank space; in that case the text can be reorganized,
+or the specifier \verb|[htbp]| can be used and the result checked visually.
+Inline code and URLs, for example \url{https://www.zotero.org/},
+are typeset in a Courier New font.
+
+A figure is not decoration: the text explains what the reader should notice in it.
+For the diagram above, such an explanation would describe each step, the meaning
+of the colours in the legend, and the conclusion that follows from the comparison of the two steps.
+Screenshots, charts and UML diagrams are treated in the same way,
+and their resolution should be high enough to remain readable when printed.
+
+The technical background is limited to the concepts that are actually needed to understand the project.
+Textbook knowledge that every specialist in the field already has, such as the definition
+of a programming language or of a database, is not repeated.
+Instead, the section focuses on the specific technologies, algorithms and standards
+on which the solution relies, and explains them in enough detail for a reader from a neighbouring field.
+According to the guidelines, the theoretical part of the thesis should not exceed 40\% of its total length,
+so the background is kept concise and every concept is linked to the way it is used later in the project.
+
+The state of the art is built from the literature.
+The guidelines require the bibliography to be compiled with Zotero in the IEEE citation style;
+the library is exported from Zotero as a \verb|.bib| file
+(File $\rightarrow$ Export Library $\rightarrow$ BibLaTeX), which replaces \verb|references.bib|.
+Sources are numbered in the order of their first citation, for example \cite{greenwade93},
+and the same number is reused every time the source is cited again.
+When only a specific page is referenced, the page number is added to the citation,
+as in \cite[p.~231]{knuth1997art}, written as \verb|\cite[p.~231]{key}|.
+For online sources, the field \verb|urldate| produces the
+``Accessed on'' date required by the guidelines.
+
+Citations are placed where the borrowed idea is used, not collected at the end of a paragraph.
+Quoting a sentence word for word requires quotation marks in addition to the citation,
+while paraphrasing requires only the citation.
+Information that is considered common knowledge in the field does not need a source,
+but statistics, definitions, figures and results of other authors always do.
+Copying text without citing its source is plagiarism,
+and theses are checked with anti-plagiarism software before the defence.
+
+The quality of the sources matters as much as their number.
+Peer-reviewed articles, books from recognized publishers, official documentation and standards
+are preferred over blog posts and forums.
+Recent sources are especially important for fast-changing technologies,
+so the publication year should be considered when the state of the art is described.
+Wikipedia can be useful to get familiar with a topic, but the sources listed at the bottom
+of its articles should be cited instead of the article itself.
 
 
-\section{How to write Mathematics}
+\section{Existing Solutions and Comparative Analysis}
 
-\LaTeX{} is great at typesetting mathematics. Let $X_1, X_2, \ldots, X_n$ be a sequence of independent and identically distributed random variables with $\text{E}[X_i] = \mu$ and $\text{Var}[X_i] = \sigma^2 < \infty$, and let Equation \ref{eq:sum}:
-\begin{equation}
-\label{eq:sum}
-S_n = \frac{X_1 + X_2 + \cdots + X_n}{n}
-      = \frac{1}{n}\sum_{i}^{n} X_i
-\end{equation}
-denote their mean. Then as $n$ approaches infinity, the random variables $\sqrt{n}(S_n - \mu)$ converge in distribution to a normal $\mathcal{N}(0, \sigma^2)$.
-
-
-\section{How to add Citations and a References List}
-
-You can simply upload a \verb|.bib| file containing your BibTeX entries, created with a tool such as JabRef. You can then cite entries from it, like this: \cite{greenwade93}. Just remember to specify a bibliography style, as well as the filename of the \verb|.bib|. You can find a \href{https://www.overleaf.com/help/97-how-to-include-a-bibliography-using-bibtex}{video tutorial here} to learn more about BibTeX.
-
-If you have an \href{https://www.overleaf.com/user/subscription/plans}{upgraded account}, you can also import your Mendeley or Zotero library directly as a \verb|.bib| file, via the upload menu in the file-tree.
-
-
-\section{Existing Solutions}
-
-Here is an example of how to format a Table \ref{tbl:table1},
-you might need it to compare existing solutions.
-Formatting tables is probably the most difficult thing in Latex.
-
+Table~\ref{tbl:table1} shows how to format a table,
+for example to compare existing solutions.
+The table title is placed above the table and aligned to the right,
+and the table content uses an 11~pt font with single line spacing.
 
 \begin{table}[H]
 \caption{Example Table That Fits Page Width}
@@ -108,3 +160,115 @@ Formatting tables is probably the most difficult thing in Latex.
   \hline
 \end{tabularx}
 \end{table}
+
+A table that takes more than 75\% of a page is moved to an appendix.
+Tables that continue on the next page are shown in Chapter~\ref{ch:requirements}.
+
+The analysis of existing solutions describes the products, services or research results
+that already address the problem defined in this chapter.
+For each solution, the main features, the target users, the technologies used,
+the pricing model and the most important limitations are presented.
+The information should come from the official websites and documentation of the products,
+from scientific articles that evaluate them, or from hands-on testing performed by the author.
+
+After the individual descriptions, the solutions are compared using the same criteria,
+usually in a table such as Table~\ref{tbl:table1}.
+The criteria are chosen according to the needs of the users identified in the problem definition,
+for example ease of use, availability on different platforms, cost, performance and security.
+A comparison table is easier to read than several paragraphs of text,
+and it makes the strengths and weaknesses of each solution visible at a glance.
+
+The section ends with a conclusion drawn from the comparison:
+which needs remain unaddressed, and how the proposed system is going to address them.
+This gap justifies the project and connects the domain analysis
+with the requirements specified in the next chapter.
+A SWOT analysis of the proposed solution can complete the comparison,
+summarizing its strengths, weaknesses, opportunities and threats.
+
+The number of analysed solutions depends on the domain, but three to five well-documented
+competitors are usually enough to draw a meaningful conclusion.
+If no direct competitor exists, similar solutions from related domains are analysed instead,
+and the differences between those domains and the target one are explained.
+Claims about the competitors, such as their number of users or their prices,
+are always supported by a source and by the date when the information was checked,
+because such data changes quickly.
+
+Finally, the analysis remains objective: the advantages of the competing solutions
+are acknowledged as clearly as their drawbacks,
+and the proposed system is not presented as superior in every aspect.
+An honest comparison is more convincing for the evaluation committee
+and helps to focus the project on the features that really make a difference.
+
+
+\section{Identified Gaps and Proposed Approach}
+
+This section closes the domain analysis by stating clearly what is missing in the existing solutions
+and how the project intends to fill that gap.
+The gaps follow directly from the comparison in Table~\ref{tbl:table1}:
+each one corresponds to a need of the users that none of the analysed solutions satisfies,
+or satisfies only partially, at an excessive cost or with poor usability.
+For the sample project, the identified gaps are the following:
+\begin{enumerate}
+\item existing simulators require installation on dedicated hardware;
+\item their licences are too expensive for educational use;
+\item none of them offers an interface adapted to beginners:
+  \begin{enumerate}
+  \item the controls use specialist terminology;
+  \item no guided scenarios are provided;
+  \end{enumerate}
+\item they do not log the actions of the user for later analysis.
+\end{enumerate}
+
+The proposed approach answers each gap: a browser-based application removes the installation step (gap a),
+open-source web technologies remove the licence cost (gap b),
+a simplified interface with guided scenarios addresses gap c),
+and the event log addresses gap d).
+The approach is described at a conceptual level only; the detailed requirements and the design
+follow in Chapter~\ref{ch:requirements}.
+
+The section also formulates the goal of the project in one sentence
+and divides it into concrete, verifiable objectives.
+The goal of the sample project is to develop a browser-based simulator
+that allows students to experiment with the control of a nuclear reactor.
+Its objectives are to specify the requirements, to design and implement a prototype,
+and to evaluate it with a group of students.
+Each objective is later checked in the evaluation chapter and in the conclusions,
+so it is formulated in a way that makes it possible to decide whether it was achieved.
+
+When the analysis is complete, its main findings are summarized in a few sentences
+at the end of the chapter: the problem, the users affected by it,
+the limitations of the existing solutions, and the opportunity left for the proposed system.
+This summary prepares the reader for the requirements specification,
+where these findings are transformed into concrete functional and non-functional requirements.
+Each requirement can then be traced back to a need identified in the domain analysis,
+which shows that the project is built on a solid foundation rather than on assumptions.
+If the analysis reveals that the gap is too large for the available time and team,
+the scope of the project is reduced here, and the parts that are left out
+are mentioned as future work in the conclusions.
+
+The proposed approach can be validated before the implementation starts,
+for example by presenting a mock-up of the interface to potential users
+or by building a small proof of concept for the riskiest technical part.
+The feedback obtained in this way is summarized here,
+because it shows that the approach is not only technically possible but also wanted by the users.
+
+The section is written concisely, because its role is to connect the analysis with the design rather than to repeat either of them.
+Half a page to a page of text, with a short list of gaps and the matching elements of the approach, is usually enough.
+
+At the end of the chapter, the reader should be able to answer four questions without returning to the previous pages:
+what problem is being solved, why it matters, why the existing solutions are not sufficient,
+and what the project proposes instead.
+If any of these answers is unclear, the corresponding section is revised before the work continues,
+because the requirements in the next chapter are derived directly from them.
+A chapter that answers these questions convincingly is the strongest foundation for the rest of the report,
+and it is also the part that the evaluation committee reads most carefully when it assesses the relevance of the project.
+The mentor is usually consulted at this point, so that the scope of the project is agreed
+before the team invests time in the detailed design.
+Agreeing on the scope early also makes it easier to plan the remaining work realistically,
+and to divide the tasks fairly between the members of the team.
+
+The results of this agreement, such as the final list of features included in the project
+and the features postponed for later, are recorded in the meeting notes of the team
+and can be included in an appendix as evidence of the planning process.
+Such evidence is especially useful in PBL reports, where the evaluation also considers
+how the team organized its work, not only the final product.
